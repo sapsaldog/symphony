@@ -42,7 +42,7 @@ Symphony stops the active agent for that issue and cleans up matching workspaces
      part of the URL. When creating a workflow based on this repo, note that it depends on
      non-standard Linear issue statuses: "Rework", "Human Review", and "Merging". You can
      customize them in Team Settings → Workflow in Linear.
-   - **GitHub**: Set `tracker.repo` to `owner/repo` and optionally `tracker.label_prefix` (default:
+   - **GitHub**: Set `github.repo` to `owner/repo` and optionally `github.label_prefix` (default:
      `symphony`). Issues are tracked via labels like `symphony:todo`, `symphony:in-progress`, etc.
 6. Follow the instructions below to install the required runtime dependencies and start the service.
 
@@ -111,8 +111,7 @@ Minimal example (Linear + Codex):
 
 ```md
 ---
-tracker:
-  kind: linear
+linear:
   project_slug: "..."
 workspace:
   root: ~/code/workspaces
@@ -135,8 +134,7 @@ Minimal example (GitHub + Claude):
 
 ```md
 ---
-tracker:
-  kind: github
+github:
   repo: your-org/your-repo
   label_prefix: symphony
 workspace:
@@ -145,7 +143,6 @@ hooks:
   after_create: |
     git clone git@github.com:your-org/your-repo.git .
 agent:
-  kind: claude
   max_concurrent_agents: 5
   max_turns: 20
 claude:
@@ -182,7 +179,7 @@ Notes:
   `git clone ... .` there, along with any other setup commands you need.
 - If a hook needs `mise exec` inside a freshly cloned workspace, trust the repo config and fetch
   the project dependencies in `hooks.after_create` before invoking `mise` later from other hooks.
-- `tracker.api_key` reads from `LINEAR_API_KEY` when unset or when value is `$LINEAR_API_KEY`.
+- `linear.api_key` reads from `LINEAR_API_KEY` when unset or when value is `$LINEAR_API_KEY`.
 - For GitHub tracker, `GITHUB_TOKEN` is used for API authentication.
 - For path values, `~` is expanded to the home directory.
 - For env-backed path values, use `$VAR`. `workspace.root` resolves `$VAR` before path handling,
@@ -190,7 +187,7 @@ Notes:
   there happens in the launched shell.
 
 ```yaml
-tracker:
+linear:
   api_key: $LINEAR_API_KEY
 workspace:
   root: $SYMPHONY_WORKSPACE_ROOT
